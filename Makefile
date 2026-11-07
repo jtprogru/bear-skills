@@ -83,6 +83,7 @@ list:
 	@$(CLI) list --source "$(REPO_ROOT)" --no-clone
 
 check:
+	@node "$(REPO_ROOT)/bin/version-check.js"
 	@$(CLI) check --source "$(REPO_ROOT)" --no-clone
 	@node "$(REPO_ROOT)/bin/provider-docs.js" --check
 

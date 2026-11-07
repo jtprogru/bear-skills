@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -24,6 +25,11 @@ jobs:
 
       - name: Валидация манифестов и фронтматтера
         run: node bin/cli.js check --source . --no-clone
+
+      - name: Версии пакета, плагина и тега совпадают
+        env:
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: node bin/version-check.js
 
       - name: Зеркало не разошлось с domains/
         run: node bin/mirror.js --check

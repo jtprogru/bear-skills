@@ -4,7 +4,23 @@
 
 ## [Unreleased]
 
+## [0.6.1] — 2026-11-07
+
+### Исправлено
+
+- Версии npm-пакета, Claude plugin и marketplace синхронизированы на `0.6.1`. В релизе `v0.6.0` манифесты ошибочно содержали `0.5.0`.
+- `make check` и CI проверяют согласованность версий. CI запускается также на тегах `v*` и проверяет совпадение тега с версией пакета.
+
+### Документация
+
+- README дополнен инструкциями установки в Codex: global/project, copy/symlink, `sync`, `doctor` и доверие к hooks.
+
+## [0.6.0] — 2026-11-03
+
 ### Добавлено
+
+- Адаптеры Claude Code, Codex, Cursor и OpenCode: global/project, copy/symlink, зависимости компонентов и установка полных пакетов skills.
+- Команды `providers`, `migrate`, расширенные `status` и `doctor`; опись владения файлами, сохранение конфликтов, резервные копии и rollback.
 
 **Домен `analysis`** — анализ требований: агенты `product-owner`, `business-analyst`, `system-analyst`, `security-reviewer` и скилл `analysis-kit` с общим контрактом и шаблоном на каждый артефакт, от User Story до AsyncAPI и ИБ-ревью. Агенты перенесены из формата OpenCode: правила `permission` заменены списком `tools`, запись `security-reviewer` вне `reports/*_security-review.md` блокирует хук `PreToolUse` во фронтматтере, `temperature` убрана, потому что в Claude Code такого поля нет.
 
@@ -101,7 +117,9 @@
 
 Первый релиз мульти-доменной архитектуры: 4 домена, 21 скилл, 7 агентов, 14 правил, установка симлинками через `bin/cli.js`.
 
-[Unreleased]: https://github.com/jtprogru/bear-skills/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/jtprogru/bear-skills/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/jtprogru/bear-skills/compare/v0.6.0...v0.6.1
+[0.6.0]: https://github.com/jtprogru/bear-skills/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/jtprogru/bear-skills/compare/v0.2.0...v0.5.0
 [0.3.0]: https://github.com/jtprogru/bear-skills/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/jtprogru/bear-skills/releases/tag/v0.2.0

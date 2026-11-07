@@ -1,6 +1,6 @@
 {
   "name": "bear-skills",
-  "version": "0.5.0",
+  "version": "0.6.1",
   "description": "Мульти-доменная коллекция скиллов, правил и агентов для Claude Code, Codex, Cursor и OpenCode",
   "bin": {
     "bear-skills": "./bin/cli.js"
@@ -61,6 +61,7 @@
   "author": "Mikhail Savin <jtprogru@gmail.com>",
   "license": "MIT",
   "scripts": {
+    "version:check": "node bin/version-check.js",
     "check": "node bin/cli.js check --source . --no-clone",
     "status": "node bin/cli.js status --source . --no-clone",
     "lock-check": "node bin/cli.js lock-check --source . --no-clone",
