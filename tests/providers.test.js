@@ -64,6 +64,23 @@ function tree(root) {
   walk(root); return out;
 }
 
+test('default CLI and Makefile install Codex skills in .agents/skills', t => {
+  const f = fixture(t);
+  const flags = { source: f.source, home: f.home };
+  const options = optionsFrom({ _: ['install'], flags });
+  assert.equal(options.provider, 'codex');
+  assert.equal(layout(options).skills, path.join(f.home, '.agents/skills'));
+  const cli = spawnSync(process.execPath, [CLI, 'install', '--source', f.source,
+    '--home', f.home, '--json'], { encoding: 'utf8' });
+  assert.equal(cli.status, 0, cli.stderr + cli.stdout);
+  assert.equal(JSON.parse(cli.stdout).provider, 'codex');
+  assert.ok(fs.existsSync(path.join(f.home, '.agents/skills/demo/SKILL.md')));
+  assert.equal(fs.existsSync(path.join(f.home, '.claude')), false);
+  const make = spawnSync('make', ['-n', 'install'], { cwd: REPO, encoding: 'utf8' });
+  assert.equal(make.status, 0, make.stderr);
+  assert.match(make.stdout, /--provider "codex"/);
+});
+
 for (const provider of nativeProviders) for (const scope of ['global', 'project']) for (const mode of ['copy', 'symlink']) {
   test(provider + '/' + scope + '/' + mode + ': install, repeat, runtime, update, uninstall without source', async t => {
     const f = fixture(t), location = loc(f, provider, scope, mode);

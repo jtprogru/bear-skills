@@ -602,7 +602,7 @@ bear-skills <команда> [домены|skill:имя|rule:имя|agent:имя
   stats       Статистика вызовов из логов Claude Code
 
 Выбор установки:
-  --provider <id>        claude-code (по умолчанию), codex, cursor, opencode
+  --provider <id>        codex (по умолчанию), claude-code, cursor, opencode
   --scope global|project  По умолчанию global
   --project <path>       Корень проекта; для project scope, по умолчанию cwd
   --mode copy|symlink    По умолчанию symlink; преобразованные файлы материализуются

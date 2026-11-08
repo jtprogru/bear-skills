@@ -54,7 +54,7 @@ jobs:
       # что домены с невыполненными требованиями скипнулись, а не упали.
       - name: Симлинк-установка в изолированный HOME
         run: |
-          node bin/cli.js install --source . --no-clone --claude-home "$RUNNER_TEMP/claude"
+          node bin/cli.js install --provider claude-code --source . --no-clone --claude-home "$RUNNER_TEMP/claude"
           test -f "$RUNNER_TEMP/claude/skills/git-conventional-commit/SKILL.md"
           test -f "$RUNNER_TEMP/claude/agents/git-flow.md"
 
@@ -69,7 +69,7 @@ jobs:
 
       - name: Снятие симлинков
         run: |
-          node bin/cli.js uninstall --source . --no-clone --claude-home "$RUNNER_TEMP/claude"
+          node bin/cli.js uninstall --provider claude-code --source . --no-clone --claude-home "$RUNNER_TEMP/claude"
           ! test -e "$RUNNER_TEMP/claude/skills/git-conventional-commit"
 
       # Копирующий канал: то же самое, но через bin/install.js.

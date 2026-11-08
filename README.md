@@ -22,7 +22,7 @@ curl -fsSL https://raw.githubusercontent.com/jtprogru/bear-skills/main/install.s
 | **Плагин Claude Code** | если нужен только Claude Code | `claude plugin marketplace add jtprogru/bear-skills` |
 | **Копии** | для выбранного AI-инструмента, например Codex | `npx github:jtprogru/bear-skills install --provider codex --mode copy` |
 
-CLI без `--provider` устанавливает компоненты в Claude Code. Для Codex укажи `--provider codex`; bootstrap из быстрого старта автоматически выбирает обнаруженные инструменты.
+CLI и `make install` без выбора провайдера устанавливают компоненты для Codex: skills в `~/.agents/skills`, agents и hooks в `~/.codex`. Для Claude Code укажи `--provider claude-code` или `PROVIDER=claude-code` в Makefile. Bootstrap из быстрого старта автоматически выбирает обнаруженные инструменты.
 
 Оба режима CLI доставляют полные пакеты скиллов. В symlink-режиме напрямую связываются только файлы без преобразований; generated-инструкции обновляются через `sync`. Копирующий entrypoint использует то же ядро и проверки владения.
 
@@ -31,6 +31,9 @@ CLI без `--provider` устанавливает компоненты в Claud
 export BEAR_VAULT="$HOME/Obsidian/MyVault"
 
 npx github:jtprogru/bear-skills install
+
+# Из локального checkout (skills в ~/.agents/skills):
+make install VAULT="$BEAR_VAULT"
 ```
 
 Домены, у которых не выполнены требования, пропускаются с предупреждением, а не роняют установку.

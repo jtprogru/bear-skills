@@ -15,7 +15,7 @@ VAULT          ?= $(BEAR_VAULT)
 CLAUDE_HOME    ?= $(HOME)/.claude
 
 CLI            := node "$(REPO_ROOT)/bin/cli.js"
-PROVIDER       ?= claude-code
+PROVIDER       ?= codex
 SCOPE          ?= global
 MODE           ?= symlink
 PROJECT        ?=
@@ -59,6 +59,7 @@ help:
 	@echo '  evals              Трёхрукий прогон evals (ARGS="--list" / "--dry-run")'
 	@echo ""
 	@echo "Опциональные переменные:"
+	@echo "  PROVIDER           codex (по умолчанию), claude-code, cursor, opencode"
 	@echo "  VAULT              Путь к Obsidian vault (или env BEAR_VAULT) — нужен obsidian-домену"
 	@echo "  CLAUDE_HOME=$(CLAUDE_HOME)"
 	@echo ""

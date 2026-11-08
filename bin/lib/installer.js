@@ -21,7 +21,7 @@ function optionsFrom(args) {
   const project = canonical(f.project || process.cwd());
   if (scope === 'project' && !fs.statSync(project).isDirectory()) throw new Error('Project должен существовать: ' + project);
   if (scope === 'global' && f.project) throw new Error('--project используется с --scope project');
-  const opts = { provider: f.provider || 'claude-code', scope, mode, modeExplicit: !!f.mode, home, project,
+  const opts = { provider: f.provider || 'codex', scope, mode, modeExplicit: !!f.mode, home, project,
     source: path.resolve(f.source || path.join(home, '.bear-skills')),
     providerHome: f['provider-home'] && path.resolve(f['provider-home']),
     claudeHome: f['claude-home'] && path.resolve(f['claude-home']),
