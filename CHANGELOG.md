@@ -4,6 +4,26 @@
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-11-08
+
+### Исправлено
+
+- `install` принимает существующие native-каталоги skills без описи, только если каждый файл совпадает с source/mirror. Изменённые и неизвестные файлы остаются конфликтами.
+- `migrate` распознаёт native-каталоги skills и source-симлинки Codex в `~/.agents/skills`, а не только старые плоские файлы в `~/.codex/skills`.
+- Исправлены plugin hooks: поддерживаемый ключ `description`, определение доменов по содержимому активного плагина и отсутствие записи Claude statusline flag при запуске в Codex.
+- `security-reviewer` исключён из plugin-канала, игнорирующего agent-level hooks. Native Claude Code использует JSON guard с проверкой cwd, traversal, symlink и hardlink; runtime входит в опись установки.
+- Имена пяти Obsidian agents и ссылки между ними приведены к catalog ID `obsidian-*`; исправлен YAML `description` у `obsidian-note-doctor`.
+- README-ссылки установленных skills на repo docs переписываются на GitHub URLs.
+
+### Изменено
+
+- CLI и Makefile по умолчанию выбирают Codex: skills устанавливаются в `~/.agents/skills`, agents и hooks — в `~/.codex`. Claude Code выбирается явно через `--provider claude-code` / `PROVIDER=claude-code`.
+
+### Переход с 0.6.x
+
+- **Breaking change:** команды без `--provider`, включая `sync`, `status`, `doctor`, `migrate` и `uninstall`, теперь работают с Codex. Для существующей установки Claude Code явно передавай `--provider claude-code` или `PROVIDER=claude-code`. Автоматического переноса установки нет.
+- `security-reviewer` через Claude plugin больше не загружается; используй `bear-skills install agent:security-reviewer --provider claude-code`.
+
 ## [0.6.1] — 2026-11-07
 
 ### Исправлено
