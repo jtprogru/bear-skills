@@ -16,6 +16,16 @@ const {
 
 const REPO_ROOT = path.resolve(__dirname, '..');
 const domains = loadAllDomains(REPO_ROOT);
+const { frontmatter } = require('../bin/lib/catalog');
+
+test('plugin excludes agents whose restrictions the loader ignores', () => {
+  for (const d of domains) for (const name of listDomainComponents(d).agents) {
+    const { fields } = frontmatter(fs.readFileSync(path.join(d.agentsSrc, `${name}.md`), 'utf8'));
+    const restricted = ['hooks', 'permissionMode', 'mcpServers'].some(key => Object.hasOwn(fields, key));
+    assert.equal(fs.existsSync(path.join(REPO_ROOT, 'agents', `${name}.md`)), !restricted, name);
+    assert.equal(fields.name, name, 'agent ID must match its catalog name');
+  }
+});
 
 test('домены находятся', () => {
   assert.ok(domains.length > 0, 'ни одного домена в domains/');

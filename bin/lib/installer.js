@@ -94,7 +94,9 @@ function install(options, command = 'install') {
       assertSafe(dst, loc.allowed, { leafLink: replacingParents.has(dst) });
       // Existing same-name folders are not ours merely because they are empty.
       if (stat(dst) && !Object.hasOwn(old.components, id) && !options.overwrite) {
-        throw new Error('Конфликт: каталог компонента без описи ' + dst + '. Используй migrate или переименуй его.');
+        const verified = c.kind === 'skill' ? storage.verifiedSkillCopy(c, dst, options, loc) : null;
+        if (!verified) throw new Error('Конфликт: каталог компонента без описи ' + dst + '. Содержимое отличается от source/mirror; используй migrate или проверь файлы перед --overwrite.');
+        old.files.push(...verified);
       }
     }
     const componentOptions = command === 'sync' && !options.modeExplicit

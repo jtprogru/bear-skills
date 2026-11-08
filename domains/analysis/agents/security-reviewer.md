@@ -8,9 +8,7 @@ hooks:
     - matcher: "Write|Edit"
       hooks:
         - type: command
-          command: >-
-            grep -E '"file_path" *: *"[^"]*/reports/[^"/]*_security-review[.]md"' >/dev/null
-            || { echo 'security-reviewer пишет только отчёт docs/analysis/<feature>/reports/*_security-review.md. Исправление артефакта сформулируй в отчёте как требование.' >&2; exit 2; }
+          command: '{{runtime:security-review-guard.cjs}}'
 ---
 
 # Security Reviewer

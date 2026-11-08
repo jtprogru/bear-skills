@@ -1,8 +1,24 @@
 # Установка bear-skills
 
 Один каталог `domains/` используется для Claude Code, Codex, Cursor и OpenCode.
-По умолчанию сохранены `--provider claude-code --scope global --mode symlink`.
+По умолчанию используются `--provider codex --scope global --mode symlink`: skills устанавливаются в `~/.agents/skills`. Для Claude Code провайдер выбирается явно.
 Нужны Node.js ≥ 18 и git для загрузки source; локальный `--source` обходится без сети.
+
+Начиная с `0.7.0`, команды без `--provider` выбирают Codex, включая `sync`,
+`status`, `doctor`, `migrate` и `uninstall`. Для существующей установки Claude Code
+добавляй `--provider claude-code` к каждой такой команде; для Makefile —
+`PROVIDER=claude-code`. Автоматического переноса между провайдерами нет.
+
+`security-reviewer` доступен через native-установку Claude Code. Из plugin-зеркала
+он исключён: Claude игнорирует agent-level `hooks`, `mcpServers` и `permissionMode`
+в этом канале, поэтому сохранить ограничение записи там нельзя. Установка:
+
+```bash
+bear-skills install agent:security-reviewer --provider claude-code
+```
+
+Guard разрешает Write/Edit только в `docs/analysis/<feature>/reports/*_security-review.md`
+внутри cwd и отклоняет `..`, symlink и hardlink.
 
 ```bash
 # Проверка без записи файлов и git pull:
@@ -82,6 +98,11 @@ CLI-зависимостей и переменной vault. Изменённый
 Весь набор проверяется до записи. `--dry-run` возвращает конфликты и ненулевой
 exit code, не делает clone/pull, mkdir или изменение config. Если локального
 source нет, dry-run просит указать его.
+
+Существующий каталог skill без описи принимается при `install`, если содержит
+`SKILL.md` и все файлы побайтно совпадают с source или generated mirror. Изменённые
+и неизвестные файлы остаются конфликтами. `migrate` также распознаёт такие native
+каталоги в `~/.agents/skills` и точные симлинки на source, включая установки Codex.
 
 ```bash
 bear-skills migrate --provider claude-code --source . --dry-run

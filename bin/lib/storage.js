@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { ID, NAME } = require('./catalog');
+const { ID, NAME, walkFiles } = require('./catalog');
 const { destination } = require('./providers');
 
 const hash = data => crypto.createHash('sha256').update(data).digest('hex');
@@ -70,6 +70,24 @@ function record(file) {
     sha256: hash(file.kind === 'symlink' ? file.source : file.data), mode: file.kind === 'symlink' ? 0o777 : file.mode };
 }
 
+// An old native skill copy has no ownership manifest. Accept only files whose
+// bytes match the source or generated mirror; never claim edited or extra files.
+function verifiedSkillCopy(component, dir, options, loc) {
+  assertSafe(dir, loc.allowed, { leafLink: false });
+  if (!stat(dir)?.isDirectory()) return null;
+  const files = walkFiles(dir);
+  if (!files.includes(path.join(dir, 'SKILL.md'))) return null;
+  const captured = [];
+  for (const file of files) {
+    assertSafe(file, loc.allowed, { leafLink: false });
+    const rel = path.relative(dir, file), data = fs.readFileSync(file);
+    const candidates = [path.join(component.src, rel), path.join(options.source, 'skills', component.name, rel)];
+    if (!candidates.some(src => stat(src)?.isFile() && data.equals(fs.readFileSync(src)))) return null;
+    captured.push(record({ path: file, component: component.id, kind: 'file', data, mode: stat(file).mode & 0o777 }));
+  }
+  return captured;
+}
+
 function readInventory(loc, options) {
   assertSafe(loc.stateFile, loc.allowed, { leafLink: false });
   if (!stat(loc.stateFile)) return null;
@@ -102,7 +120,7 @@ function readInventory(loc, options) {
     }
     if (f.path === loc.stateFile || inside(path.join(loc.stateDir, 'backups'), f.path)) throw new Error('Опись владеет служебным путём');
     if (f.component === '@runtime') {
-      const valid = ['contract.md', 'session.cjs', 'index.md'].map(n => path.join(loc.stateDir, n));
+      const valid = ['contract.md', 'session.cjs', 'index.md', 'security-review-guard.cjs'].map(n => path.join(loc.stateDir, n));
       if (loc.provider.id === 'opencode') valid.push(path.join(loc.root, 'plugins', 'bear-skills.js'));
       if (!valid.includes(f.path)) throw new Error('Неверный runtime path: ' + f.path);
     } else {
@@ -300,4 +318,4 @@ function apply(loc, changes, config, inventory, oldState, replacingParents = new
 }
 
 module.exports = { hash, inside, stat, canonical, assertSafe, snapshot, fingerprint, matches, record,
-  readInventory, hookSpec, configChange, preflight, apply, shellQuote };
+  readInventory, hookSpec, configChange, preflight, apply, shellQuote, verifiedSkillCopy };

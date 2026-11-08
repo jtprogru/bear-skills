@@ -230,6 +230,41 @@ test('restricted agents rejected instead of silently losing tools/hooks', t => {
   assert.match(fs.readFileSync(path.join(loc(f, 'opencode').root, 'agents/demo.md'), 'utf8'), /"\*": deny/);
 });
 
+test('native Claude security reviewer runs its installed guard with quoted paths', t => {
+  const f = fixture(t);
+  f.home = path.join(f.root, 'home with "quotes" and \'apostrophe $dollar `backtick`');
+  fs.mkdirSync(f.home);
+  const source = fs.readFileSync(path.join(REPO, 'domains/analysis/agents/security-reviewer.md'), 'utf8');
+  write(path.join(f.domain, 'agents/security-reviewer.md'), source.split('\n---\n')[0] + '\n---\nReview.\n');
+  const location = loc(f);
+  for (const provider of ['codex', 'cursor', 'opencode']) run(f, 'install', ['agent:security-reviewer'], provider, 'global', 'copy', 1);
+  run(f, 'install', ['agent:security-reviewer']);
+  const guard = path.join(location.stateDir, 'security-review-guard.cjs');
+  assert.ok(inventory(location).files.some(file => file.path === guard));
+  const agent = fs.readFileSync(path.join(location.root, 'agents/security-reviewer.md'), 'utf8');
+  assert.doesNotMatch(agent, /\{\{runtime:/);
+  const command = JSON.parse(agent.match(/^\s+command: (.+)$/m)[1]);
+  for (const [file_path, expected] of [['docs/analysis/demo/reports/demo_security-review.md', 0], ['README.md', 2]]) {
+    const result = spawnSync('/bin/sh', ['-c', command], {
+      input: JSON.stringify({ cwd: f.project, tool_input: { file_path } }), encoding: 'utf8',
+    });
+    assert.equal(result.status, expected, result.stderr);
+  }
+  run(f, 'sync');
+  run(f, 'uninstall');
+  assert.equal(fs.existsSync(guard), false);
+});
+
+test('installed skill README links resolve to repository docs', t => {
+  const f = fixture(t);
+  write(path.join(f.source, 'docs/demo.md'), '# Demo\n');
+  write(path.join(f.domain, 'skills/demo/README.md'), '[Docs](../../../../docs/demo.md#help) [Reference](references/help.md)\n');
+  run(f, 'install', ['skill:demo'], 'codex');
+  const readme = fs.readFileSync(path.join(loc(f, 'codex').skills, 'demo/README.md'), 'utf8');
+  assert.match(readme, /https:\/\/github.com\/jtprogru\/bear-skills\/blob\/main\/docs\/demo.md#help/);
+  assert.match(readme, /\[Reference\]\(references\/help.md\)/);
+});
+
 test('legacy verified directory symlink migrates, sync materializes, uninstall works', t => {
   const f = fixture(t), location = loc(f);
   fs.mkdirSync(location.skills, { recursive: true });
@@ -242,6 +277,63 @@ test('legacy verified directory symlink migrates, sync materializes, uninstall w
   assert.equal(fs.lstatSync(path.join(location.skills, 'demo')).isDirectory(), true);
   assert.equal(inventory(location).components['rule:demo'].kind, 'rule');
   run(f, 'uninstall');
+});
+
+test('install adopts an identical native skill copy without inventory', t => {
+  const f = fixture(t), location = loc(f, 'codex');
+  const dst = path.join(location.skills, 'demo');
+  fs.mkdirSync(location.skills, { recursive: true });
+  fs.cpSync(path.join(f.domain, 'skills/demo'), dst, { recursive: true });
+  const before = tree(f.root);
+  run(f, 'install', ['--dry-run'], 'codex');
+  assert.deepEqual(tree(f.root), before);
+  run(f, 'install', [], 'codex');
+  assert.ok(inventory(location).files.some(file => file.path === path.join(dst, 'SKILL.md')));
+  run(f, 'install', [], 'codex');
+  run(f, 'uninstall', [], 'codex');
+});
+
+test('unowned native skill copies with edits or unknown files remain conflicts', t => {
+  for (const extra of ['SKILL.md', 'personal.txt']) {
+    const f = fixture(t), location = loc(f, 'codex');
+    const dst = path.join(location.skills, 'demo');
+    fs.mkdirSync(location.skills, { recursive: true });
+    fs.cpSync(path.join(f.domain, 'skills/demo'), dst, { recursive: true });
+    fs.appendFileSync(path.join(dst, extra), 'my changes');
+    const before = tree(f.root);
+    run(f, 'install', [], 'codex', 'global', 'copy', 1);
+    assert.deepEqual(tree(f.root), before);
+  }
+});
+
+test('migrate finds native Codex skill copies and source symlinks', t => {
+  for (const mode of ['copy', 'symlink']) {
+    const f = fixture(t), location = loc(f, 'codex');
+    const dst = path.join(location.skills, 'demo');
+    fs.mkdirSync(location.skills, { recursive: true });
+    if (mode === 'copy') fs.cpSync(path.join(f.domain, 'skills/demo'), dst, { recursive: true });
+    else fs.symlinkSync(path.join(f.domain, 'skills/demo'), dst);
+    const before = tree(f.root);
+    const report = run(f, 'migrate', ['--dry-run'], 'codex');
+    assert.equal(report.components, 1);
+    assert.deepEqual(tree(f.root), before);
+    run(f, 'migrate', [], 'codex');
+    run(f, 'sync', [], 'codex');
+    run(f, 'uninstall', [], 'codex');
+  }
+});
+
+test('migrate accepts a native Codex copy alongside an unrelated legacy inventory', t => {
+  const f = fixture(t), location = loc(f, 'codex');
+  fs.mkdirSync(location.skills, { recursive: true });
+  fs.cpSync(path.join(f.domain, 'skills/demo'), path.join(location.skills, 'demo'), { recursive: true });
+  write(path.join(location.root, 'skills/.bear-skills-installed.json'), JSON.stringify({
+    provider: 'codex', installed: { skills: [], rules: [], agents: [] },
+  }));
+  const report = run(f, 'migrate', ['skill:demo'], 'codex');
+  assert.equal(report.components, 1);
+  run(f, 'sync', [], 'codex');
+  run(f, 'uninstall', [], 'codex');
 });
 
 test('legacy copy inventory migration validates filenames and ambiguous edits', t => {

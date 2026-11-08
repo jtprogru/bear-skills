@@ -28,6 +28,31 @@ function runHook(claudeHome) {
   });
 }
 
+test('plugin hook schema has only supported top-level keys', () => {
+  const config = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'hooks/hooks.json'), 'utf8'));
+  assert.deepStrictEqual(Object.keys(config).sort(), ['description', 'hooks']);
+  assert.strictEqual(typeof config.description, 'string');
+  assert.ok(Array.isArray(config.hooks.SessionStart));
+});
+
+test('plugin domains come from its files and Codex does not write a Claude flag', t => {
+  const root = tmpdir();
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const claudeHome = path.join(root, 'claude'), plugin = path.join(root, 'plugin');
+  fs.mkdirSync(path.join(claudeHome, '.bear-skills'), { recursive: true });
+  fs.writeFileSync(path.join(claudeHome, '.bear-skills/installation.json'), JSON.stringify({ components: { demo: { domain: 'git' } } }));
+  fs.mkdirSync(path.join(plugin, 'skills/content-tg-post'), { recursive: true });
+  for (const codex of [true, false]) {
+    const out = execFileSync(process.execPath, [ACTIVATE], {
+      env: { ...process.env, CLAUDE_CONFIG_DIR: claudeHome, CLAUDE_PLUGIN_ROOT: plugin, PLUGIN_ROOT: codex ? plugin : '' }, encoding: 'utf8',
+    });
+    assert.match(out, /Протокол работы/);
+    const flag = path.join(claudeHome, '.bear-active');
+    if (codex) assert.strictEqual(fs.existsSync(flag), false);
+    else assert.deepStrictEqual(JSON.parse(fs.readFileSync(flag, 'utf8')).domains, ['content']);
+  }
+});
+
 test('safeWrite отказывается писать по симлинку', () => {
   const dir = tmpdir();
   const victim = path.join(dir, 'victim.txt');

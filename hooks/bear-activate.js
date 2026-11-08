@@ -26,6 +26,10 @@ const FLAG_PATH = path.join(CLAUDE_HOME, '.bear-active');
 // Единственный источник контракта общий для plugin и всех CLI-адаптеров.
 function detectDomains() {
   const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, 'catalog.json'), 'utf8'));
+  const pluginRoot = process.env.PLUGIN_ROOT || process.env.CLAUDE_PLUGIN_ROOT;
+  if (pluginRoot) return [...new Set(Object.values(catalog).filter(c =>
+    fs.existsSync(path.join(pluginRoot, c.kind + 's', c.name + (c.kind === 'skill' ? '' : '.md')))
+  ).map(c => c.domain))].sort();
   const inventoryPath = path.join(CLAUDE_HOME, '.bear-skills', 'installation.json');
   if (fs.existsSync(inventoryPath)) {
     const inventory = JSON.parse(fs.readFileSync(inventoryPath, 'utf8'));
@@ -43,7 +47,7 @@ function main() {
   // Флаг для statusline. Ничего секретного, только имена доменов —
   // строка попадёт в чужой скрипт, поэтому фильтруем по whitelist.
   const safeDomains = domains.filter((d) => /^[a-z]{3,10}$/.test(d));
-  safeWrite(
+  if (!process.env.PLUGIN_ROOT) safeWrite(
     FLAG_PATH,
     `${JSON.stringify({ active: true, domains: safeDomains, at: new Date().toISOString() })}\n`,
   );

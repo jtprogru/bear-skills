@@ -4,7 +4,7 @@ const path = require('node:path');
 const { loadCatalog, select, NAME, walkFiles } = require('./catalog');
 const { layout, destination } = require('./providers');
 const { emptyState, componentRecord, output } = require('./installer');
-const { stat, assertSafe, snapshot, record, readInventory, apply } = require('./storage');
+const { stat, assertSafe, snapshot, record, readInventory, apply, verifiedSkillCopy } = require('./storage');
 
 function migrate(options) {
   const loc = layout(options);
@@ -32,14 +32,23 @@ function migrate(options) {
   for (const c of catalog.components.values()) {
     if (!selected.has(c.id) || c.kind === 'command') continue;
     const normal = destination(c, options, loc);
-    const oldDest = loc.provider.id === 'codex' || loc.provider.id === 'cursor'
+    let oldDest = loc.provider.id === 'codex' || loc.provider.id === 'cursor'
       ? path.join(legacyRoot, c.name + '.md') : normal;
+    if (c.kind === 'skill' && oldDest !== normal && stat(normal)) {
+      if (stat(oldDest)) { conflicts.push('Одновременно найдены legacy и native skill: ' + oldDest + ', ' + normal); continue; }
+      oldDest = normal;
+    }
     const current = stat(oldDest);
     if (!current) continue;
     assertSafe(oldDest, loc.allowed);
     const captured = [];
+    const nativeSkill = c.kind === 'skill' && oldDest === normal && ['codex', 'cursor'].includes(loc.provider.id);
     if (current.isSymbolicLink() && path.resolve(path.dirname(oldDest), fs.readlinkSync(oldDest)) === path.resolve(c.src)) {
       captured.push(record({ path: oldDest, component: c.id, source: fs.readlinkSync(oldDest), kind: 'symlink', mode: 0o777 }));
+    } else if (c.kind === 'skill' && current.isDirectory() && (!legacy || nativeSkill)) {
+      const verified = verifiedSkillCopy(c, oldDest, options, loc);
+      if (!verified) { conflicts.push('Не подтверждено содержимое skill: ' + oldDest); continue; }
+      captured.push(...verified);
     } else {
       const category = c.kind + 's';
       const declared = legacy?.installed[category]?.includes(c.kind === 'skill' ? c.name : c.name + '.md');

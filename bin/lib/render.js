@@ -54,6 +54,18 @@ function renderComponent(c, catalog, options, loc) {
     let data = raw;
     if (TEXT.has(path.extname(src))) {
       let text = rewrite(raw.toString('utf8'), file, catalog, locate);
+      text = text.replaceAll("'{{runtime:security-review-guard.cjs}}'", () => q('node ' + quoteArg(path.join(loc.stateDir, 'security-review-guard.cjs'))));
+      // README repository links cannot retain their source-tree relative paths.
+      if (path.basename(src) === 'README.md') text = text.replace(/\[([^\]\n]+)\]\(<?([^)>\n]+)>?\)/g, (match, label, target) => {
+        if (!target.startsWith('.')) return match;
+        const [pathname, anchor] = target.split('#');
+        const resolved = path.resolve(path.dirname(src), pathname);
+        const rel = path.relative(options.source, resolved);
+        if (!rel.startsWith('..') && rel.split(path.sep)[0] === 'docs') {
+          return '[' + label + '](https://github.com/jtprogru/bear-skills/blob/main/' + slash(rel) + (anchor ? '#' + anchor : '') + ')';
+        }
+        return match;
+      });
       if (c.domain === 'bear') {
         const flags = ' --provider ' + loc.provider.id + ' --scope ' + options.scope +
           (options.scope === 'project' ? ' --project ' + quoteArg(options.project) : ' --home ' + quoteArg(options.home) + ' --provider-home ' + quoteArg(loc.root));
@@ -119,6 +131,9 @@ function runtimeFiles(source, components, loc, options) {
   }
   add('contract.md', fs.readFileSync(path.join(source, 'runtime', 'contract.md')));
   add('session.cjs', fs.readFileSync(path.join(source, 'runtime', 'session.cjs')), 0o755);
+  if (components.some(c => c.name === 'security-reviewer')) {
+    add('security-review-guard.cjs', fs.readFileSync(path.join(source, 'runtime', 'security-review-guard.cjs')), 0o755);
+  }
   add('index.md', indexText(components, loc, options));
   if (loc.provider.id === 'opencode') {
     const instructions = [path.join(loc.stateDir, 'contract.md'), path.join(loc.stateDir, 'index.md')];

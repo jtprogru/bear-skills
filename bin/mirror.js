@@ -153,6 +153,9 @@ function buildDesired(collected) {
     addTree(s.src, path.join('skills', s.name), 2);
   }
   for (const a of collected.agents) {
+    // Claude ignores hooks on plugin subagents; never ship a restricted agent
+    // through a channel that silently drops its write guard.
+    if (['hooks', 'permissionMode', 'mcpServers'].some(key => Object.hasOwn(a.meta.fields, key))) continue;
     const raw = fs.readFileSync(a.src, 'utf8');
     files.set(path.join('agents', `${a.name}.md`), Buffer.from(transform(rewriteRefs(raw, path.join('agents', a.name + '.md')), 1), 'utf8'));
   }
@@ -255,7 +258,7 @@ function main() {
   writeMirror(desired);
   console.log(
     `🪞 Зеркало собрано: ${collected.skills.length} скиллов, ` +
-      `${collected.agents.length} агентов, ${collected.rules.length} правил ` +
+      `${[...desired.keys()].filter(file => file.startsWith('agents/')).length} агентов, ${collected.rules.length} правил ` +
       `(${desired.size} файлов).`,
   );
 }
