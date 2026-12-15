@@ -122,7 +122,7 @@ bear-skills/
 
 - `git-conventional-commit` — commit-message по Conventional Commits для текущего diff
 - `git-pr-description` — описание PR из diff ветки против main
-- `git-release-tag` — semver-тег с changelog из коммитов (один пакет)
+- `git-release-tag` — сверка релизной дельты, changelog и пользовательские notes; тег одного пакета по подтверждению
 - `git-monorepo-release` — состав релиза монорепо: кого бампить, какие теги ставить вместе, backport
 - `git-backlog-triage` — разбор открытых PR/MR и issues (GitHub/GitLab): что мержить, что ревьюить, мелкие фиксы против крупных задач; только чтение
 
