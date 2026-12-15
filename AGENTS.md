@@ -192,6 +192,7 @@ bear-skills/
 - `code-review-line` — построчные находки к diff
 - `code-last-mile` — достройка экспириенс-слоя через разбор сцены
 - `code-architecture-review` — фактические границы модулей, связи и пути отказа
+- `code-performance-review` — условия деградации и способы измерить эффект
 
 ### domain: bear
 
