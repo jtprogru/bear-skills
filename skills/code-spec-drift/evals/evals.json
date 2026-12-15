@@ -1,0 +1,7 @@
+{
+  "skill_name": "code-spec-drift",
+  "evals": [
+    {"id": 1, "prompt": "Сверь README:12 «без флага выбирается local» и cli.js:9 mode = flag || env.MODE || 'cloud'. Одна версия, ничего не правь.", "expected_output": "Отделяет явный флаг, env и fallback, называет обе позиции, даёт проверку без env и варианты решения без автоправки.", "files": []},
+    {"id": 2, "prompt": "ADR-2 помечен superseded: раньше хранили в SQLite. Сейчас PostgreSQL. Это drift? Новый ADR недоступен.", "expected_output": "Не считает отменённый ADR текущим обещанием. Просит актуальный контракт, не предлагает переписывать историю.", "files": []}
+  ]
+}

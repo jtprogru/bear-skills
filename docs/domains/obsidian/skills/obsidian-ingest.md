@@ -45,6 +45,7 @@
 
 **Навыки:**
 
+- [`research-deep`](../../research/README.md) — устанавливается вместе с ингестом, используется только для внешнего обогащения источника
 - [`knowledge-structures`](knowledge-structures.md) — атомарность, MOC, синтез
 - [`note-templates`](note-templates.md) — шаблон литературной цитаты, мысли, концепта
 - [`vault-mermaid`](vault-mermaid.md) — если в источнике есть схемы

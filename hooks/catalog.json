@@ -19,6 +19,11 @@
     "kind": "skill",
     "name": "agentops-delegate"
   },
+  "skill:agentops-prompts-review": {
+    "domain": "agentops",
+    "kind": "skill",
+    "name": "agentops-prompts-review"
+  },
   "skill:agentops-writing": {
     "domain": "agentops",
     "kind": "skill",
@@ -104,6 +109,21 @@
     "kind": "command",
     "name": "bear"
   },
+  "skill:code-architecture-review": {
+    "domain": "code",
+    "kind": "skill",
+    "name": "code-architecture-review"
+  },
+  "skill:code-go-review": {
+    "domain": "code",
+    "kind": "skill",
+    "name": "code-go-review"
+  },
+  "skill:code-go-secure": {
+    "domain": "code",
+    "kind": "skill",
+    "name": "code-go-secure"
+  },
   "skill:code-grill": {
     "domain": "code",
     "kind": "skill",
@@ -113,6 +133,11 @@
     "domain": "code",
     "kind": "skill",
     "name": "code-last-mile"
+  },
+  "skill:code-performance-review": {
+    "domain": "code",
+    "kind": "skill",
+    "name": "code-performance-review"
   },
   "skill:code-research": {
     "domain": "code",
@@ -128,6 +153,11 @@
     "domain": "code",
     "kind": "skill",
     "name": "code-senior-review"
+  },
+  "skill:code-spec-drift": {
+    "domain": "code",
+    "kind": "skill",
+    "name": "code-spec-drift"
   },
   "skill:content-article-draft": {
     "domain": "content",
@@ -284,6 +314,11 @@
     "kind": "skill",
     "name": "obsidian-split-note"
   },
+  "skill:obsidian-study-paper": {
+    "domain": "obsidian",
+    "kind": "skill",
+    "name": "obsidian-study-paper"
+  },
   "skill:obsidian-untangle-knot": {
     "domain": "obsidian",
     "kind": "skill",
@@ -378,6 +413,16 @@
     "domain": "obsidian",
     "kind": "agent",
     "name": "obsidian-task-keeper"
+  },
+  "skill:research-deep": {
+    "domain": "research",
+    "kind": "skill",
+    "name": "research-deep"
+  },
+  "skill:sre-investigation": {
+    "domain": "sre",
+    "kind": "skill",
+    "name": "sre-investigation"
   },
   "skill:sre-k8s-triage": {
     "domain": "sre",

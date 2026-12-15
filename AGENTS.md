@@ -33,7 +33,8 @@ bear-skills/
 | ------- | ------------- | ----------- |
 | `obsidian` | `BEAR_VAULT` | PKB на Obsidian по PARA — ингест, разбор inbox, untangle hub, ежедневник |
 | `git` | — | Git workflow — Conventional Commits, PR-описания, semver-релизы |
-| `sre` | — | SRE — incident postmortem, runbook authoring, Kubernetes triage |
+| `sre` | — | SRE — расследования, постмортемы, runbook, Kubernetes triage |
+| `research` | — | Сопоставление независимых источников и проверка выводов |
 | `content` | — | Контент — Telegram-посты, статьи, технические туториалы |
 
 Детали — в `domains/<name>/manifest.yaml` и в файлах внутри.
@@ -98,6 +99,7 @@ bear-skills/
 - `obsidian-refactor-inbox` — типизация → frontmatter → связи → PARA
 - `obsidian-enrich-note` — точечное обновление frontmatter одной заметки
 - `obsidian-ingest` — внешний источник → литературная заметка + атомарки
+- `obsidian-study-paper` — критическое чтение научных работ, сопоставление тезисов и доказательств до ингеста
 - `book-highlights-processor` — экспорт цитат из iBooks/Zotero → Obsidian callouts
 - `obsidian-refactor-lecture` — конспект лекции → оглавление + атомарные концепты
 - `obsidian-split-note` — большая заметка → атомарные + ссылки в оригинале
@@ -122,7 +124,7 @@ bear-skills/
 
 - `git-conventional-commit` — commit-message по Conventional Commits для текущего diff
 - `git-pr-description` — описание PR из diff ветки против main
-- `git-release-tag` — semver-тег с changelog из коммитов (один пакет)
+- `git-release-tag` — сверка релизной дельты, changelog и пользовательские notes; тег одного пакета по подтверждению
 - `git-monorepo-release` — состав релиза монорепо: кого бампить, какие теги ставить вместе, backport
 - `git-backlog-triage` — разбор открытых PR/MR и issues (GitHub/GitLab): что мержить, что ревьюить, мелкие фиксы против крупных задач; только чтение
 
@@ -135,6 +137,7 @@ bear-skills/
 **Skills:**
 
 - `sre-k8s-triage` — диагностика Pod/Deployment/Service от симптома к причине
+- `sre-investigation` — проверка конкурирующих гипотез по телеметрии без обязательного CLI
 - `srekit-postmortem` — blameless-постмортем через CLI `srekit`
 - `srekit-runbook` — прескриптивный runbook через CLI `srekit`
 - `srekit` — остальные артефакты: investigation log, RFC/ADR, SLO, error budget, capacity plan, retro
@@ -171,6 +174,7 @@ bear-skills/
 - `agentops-canary` — канарейка контекста и протокол выхода при деградации
 - `agentops-delegate` — что делегировать сабагенту, а что делать самому
 - `agentops-brevity` — режим сжатых ответов, три уровня
+- `agentops-prompts-review` — аудит собранных промптов и взаимодействия слоёв инструкций
 
 **Agents:**
 
@@ -189,6 +193,19 @@ bear-skills/
 - `code-senior-review` — ревью плана с контекстом проекта и проверкой актуальных практик
 - `code-review-line` — построчные находки к diff
 - `code-last-mile` — достройка экспириенс-слоя через разбор сцены
+- `code-architecture-review` — фактические границы модулей, связи и пути отказа
+- `code-performance-review` — условия деградации и способы измерить эффект
+- `code-spec-drift` — сверка документации с кодом и конфигурацией
+- `code-go-review` — ревью Go с учётом версии, конкурентности, ошибок и тестов
+- `code-go-secure` — защитные контракты Go, разграничение доступа и локальные тесты
+
+Языковые специализации остаются в `domains/code/skills/code-<язык>-<действие>/` без промежуточного каталога языка.
+
+### domain: research
+
+**Skills:**
+
+- `research-deep` — проверка выводов по независимым источникам, контраргументы и границы применимости
 
 ### domain: bear
 

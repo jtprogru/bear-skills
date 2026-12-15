@@ -26,11 +26,12 @@ SRE / Kubernetes — incident-management, runbooks, диагностика k8s �
 | Скилл | Что делает | Когда вызывать |
 |-------|------------|----------------|
 | `sre-k8s-triage` | Систематическая диагностика Pod/Deployment/Service по симптому | «под падает», «не стартует», «pod в CrashLoopBackOff» |
-| `srekit-postmortem` | Blameless-постмортем через `srekit postmortem`: timeline, impact, root cause, action items | «написать постмортем», «разобрать инцидент» |
+| `sre-investigation` | Расследование по гипотезам, проверка и передача смены без обязательного CLI | «почему периодически растёт p99», «нужен RCA без документа» |
+| `srekit-postmortem` | Blameless-постмортем через `srekit postmortem`: timeline, impact, root cause, action items | «написать постмортем» |
 | `srekit-runbook` | Runbook через `srekit runbook` — symptoms, diagnose, mitigate, verify | «написать runbook», «инструкцию для дежурного» |
 | `srekit` | Остальные SRE-артефакты: investigation log, RFC/ADR, SLO, error budget policy, capacity plan, retro, on-call report | «завести ADR», «оформить SLO», «сделать retro» |
 
-Три последних требуют CLI `srekit` в `PATH`. Без него они не устанавливаются, а `sre-k8s-triage`, правила и агент — ставятся как обычно.
+Три последних требуют CLI `srekit` в `PATH`. Без него они не устанавливаются, а `sre-k8s-triage`, `sre-investigation` и правила доступны без CLI.
 
 ### Агенты
 
