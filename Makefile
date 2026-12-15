@@ -59,7 +59,7 @@ help:
 	@echo '  evals              Трёхрукий прогон evals (ARGS="--list" / "--dry-run")'
 	@echo ""
 	@echo "Опциональные переменные:"
-	@echo "  PROVIDER           codex (по умолчанию), claude-code, cursor, opencode"
+	@echo "  PROVIDER           codex (по умолчанию), claude-code, cursor, opencode, pi"
 	@echo "  VAULT              Путь к Obsidian vault (или env BEAR_VAULT) — нужен obsidian-домену"
 	@echo "  CLAUDE_HOME=$(CLAUDE_HOME)"
 	@echo ""

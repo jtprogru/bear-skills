@@ -11,6 +11,10 @@ CLI регистрирует runtime вместе с компонентами:
 - Cursor: `sessionStart` в `hooks.json`, ответ `additional_context`.
 - OpenCode: native plugin `plugins/bear-skills.js`; его config hook добавляет
   контракт и индекс в `instructions`, сохраняя существующие элементы.
+- Pi: `APPEND_SYSTEM.md` содержит контракт и путь к `.bear-skills/index.md`.
+  Установщик не объединяет его с пользовательским файлом: без `--overwrite`
+  существующий чужой файл вызовет конфликт. В доверенном проекте `.pi/APPEND_SYSTEM.md`
+  имеет приоритет над глобальным файлом. Агенты без встроенной поддержки не ставятся.
 
 Пути global/project принадлежат адаптеру. Native hooks читают версионированную
 опись; активные домены берутся из компонентов, а не из префиксов имён.
@@ -24,7 +28,9 @@ Codex требует отдельно разрешить hooks через `/hook
 ## Commands
 
 Источники: `domains/bear/commands/`. Claude Code, Cursor и OpenCode получают native
-Markdown commands. Codex получает explicit skills `bear-command-bear` и
+Markdown commands. Pi получает prompt templates `prompts/bear.md` и
+`prompts/bear-doctor.md` для `/bear` и `/bear-doctor`. Явный вызов скилла в Pi —
+`/skill:имя`, например `/skill:teach-ru`. Codex получает explicit skills `bear-command-bear` и
 `bear-command-bear-doctor` с `allow_implicit_invocation: false`. CLI-вызовы
 диагностики в установленных meta-компонентах содержат выбранные provider/scope.
 

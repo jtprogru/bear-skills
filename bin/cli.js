@@ -584,7 +584,7 @@ function cmdStats(args) {
 }
 
 function cmdHelp() {
-  console.log(`bear-skills — Claude Code, Codex, Cursor, OpenCode
+  console.log(`bear-skills — Claude Code, Codex, Cursor, OpenCode, Pi
 
 bear-skills <команда> [домены|skill:имя|rule:имя|agent:имя|command:имя] [флаги]
 
@@ -602,7 +602,7 @@ bear-skills <команда> [домены|skill:имя|rule:имя|agent:имя
   stats       Статистика вызовов из логов Claude Code
 
 Выбор установки:
-  --provider <id>        codex (по умолчанию), claude-code, cursor, opencode
+  --provider <id>        codex (по умолчанию), claude-code, cursor, opencode, pi
   --scope global|project  По умолчанию global
   --project <path>       Корень проекта; для project scope, по умолчанию cwd
   --mode copy|symlink    По умолчанию symlink; преобразованные файлы материализуются

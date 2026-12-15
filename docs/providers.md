@@ -10,6 +10,7 @@
 | codex | native | references + hook index | TOML (permissions limited) | explicit skills | SessionStart |
 | cursor | native | MDC (global via hook index) | native (permissions limited) | native | sessionStart |
 | opencode | native | instructions index | native + mode | native | local plugin |
+| pi | native | references + index | unsupported | prompt templates | APPEND_SYSTEM.md |
 
 ## Состав
 
@@ -88,3 +89,32 @@
 | skill:teach-ru | manual-only skill не поддерживается native skill loader OpenCode |
 
 Официальные источники (сверены 2026-11-02): [1](https://opencode.ai/docs/skills/), [2](https://opencode.ai/docs/agents/), [3](https://opencode.ai/docs/commands/), [4](https://opencode.ai/docs/plugins/).
+
+## Pi
+
+- В Pi нет встроенных subagents. Сторонние расширения адаптер не устанавливает.
+- Project scope требует доверия. Project APPEND_SYSTEM.md заменяет global, а не дополняет его.
+- Pi также читает .agents/skills. Не дублируй скиллы, уже установленные для Codex.
+
+| Несовместимый компонент | Причина |
+|---|---|
+| agent:bear-locator | Pi: нет встроенной поддержки subagents |
+| agent:bear-reviewer | Pi: нет встроенной поддержки subagents |
+| agent:bear-surgeon | Pi: нет встроенной поддержки subagents |
+| agent:business-analyst | Pi: нет встроенной поддержки subagents |
+| agent:product-owner | Pi: нет встроенной поддержки subagents |
+| agent:security-reviewer | Pi: нет встроенной поддержки subagents |
+| agent:system-analyst | Pi: нет встроенной поддержки subagents |
+| skill:bear-stats | статистика вызовов реализована только для session logs Claude Code |
+| command:bear-stats | статистика вызовов реализована только для session logs Claude Code |
+| agent:content-editor | Pi: нет встроенной поддержки subagents |
+| agent:git-flow | Pi: нет встроенной поддержки subagents |
+| agent:obsidian-inbox-triager | Pi: нет встроенной поддержки subagents |
+| agent:obsidian-journal-keeper | Pi: нет встроенной поддержки subagents |
+| agent:obsidian-knowledge-cartographer | Pi: нет встроенной поддержки subagents |
+| agent:obsidian-note-doctor | Pi: нет встроенной поддержки subagents |
+| agent:obsidian-source-ingester | Pi: нет встроенной поддержки subagents |
+| agent:obsidian-task-keeper | Pi: нет встроенной поддержки subagents |
+| agent:sre-oncall-engineer | Pi: нет встроенной поддержки subagents |
+
+Официальные источники (сверены 2026-12-15): [1](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/README.md), [2](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/configuration.md), [3](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md), [4](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/prompt-templates.md).

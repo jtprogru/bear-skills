@@ -10,7 +10,7 @@ const { adapters, getProvider, detection } = require('./lib/providers');
 function main(argv) {
   const args = parseArgs(argv);
   if (args.flags.help) {
-    console.log('node bin/install.js [--only claude-code,codex,cursor,opencode] [--all] [--list] [--uninstall] [--dry-run]\nОбщая установка: bear-skills install --provider <id> --scope global|project --mode copy|symlink');
+    console.log('node bin/install.js [--only claude-code,codex,cursor,opencode,pi] [--all] [--list] [--uninstall] [--dry-run]\nОбщая установка: bear-skills install --provider <id> --scope global|project --mode copy|symlink');
     return;
   }
   const base = { ...args, _: ['install', ...args._], flags: { ...args.flags, mode: args.flags.mode || 'copy', source: args.flags.source || path.resolve(__dirname, '..') } };

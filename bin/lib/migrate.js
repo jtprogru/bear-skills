@@ -30,7 +30,7 @@ function migrate(options) {
     }
   }
   for (const c of catalog.components.values()) {
-    if (!selected.has(c.id) || c.kind === 'command') continue;
+    if (!selected.has(c.id) || c.kind === 'command' || (c.kind === 'agent' && !loc.provider.agentExtension)) continue;
     const normal = destination(c, options, loc);
     let oldDest = loc.provider.id === 'codex' || loc.provider.id === 'cursor'
       ? path.join(legacyRoot, c.name + '.md') : normal;
