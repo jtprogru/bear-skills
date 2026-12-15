@@ -19,6 +19,11 @@
     "kind": "skill",
     "name": "agentops-delegate"
   },
+  "skill:agentops-writing": {
+    "domain": "agentops",
+    "kind": "skill",
+    "name": "agentops-writing"
+  },
   "rule:agentops-auto-clarity": {
     "domain": "agentops",
     "kind": "rule",
@@ -109,6 +114,11 @@
     "kind": "skill",
     "name": "code-last-mile"
   },
+  "skill:code-research": {
+    "domain": "code",
+    "kind": "skill",
+    "name": "code-research"
+  },
   "skill:code-review-line": {
     "domain": "code",
     "kind": "skill",
@@ -124,10 +134,20 @@
     "kind": "skill",
     "name": "content-article-draft"
   },
+  "skill:content-fragments": {
+    "domain": "content",
+    "kind": "skill",
+    "name": "content-fragments"
+  },
   "skill:content-humanizer": {
     "domain": "content",
     "kind": "skill",
     "name": "content-humanizer"
+  },
+  "skill:content-shape": {
+    "domain": "content",
+    "kind": "skill",
+    "name": "content-shape"
   },
   "skill:content-tg-post": {
     "domain": "content",

@@ -2,7 +2,7 @@
 # Не требует env. Глобально в ~/.claude/.
 
 name: content
-description: Контент — Telegram-посты, статьи, технические туториалы.
+description: Контент — интервью, совместное письмо, Telegram-посты, статьи, технические туториалы.
 
 requires_env: []
 
@@ -20,8 +20,16 @@ dependencies:
     - rule:content-voice
     - rule:narrative-structure
     - skill:content-article-draft
+    - skill:content-fragments
+    - skill:content-shape
     - skill:content-tg-post
     - skill:content-tutorial-structure
+  skill:content-fragments:
+    - rule:content-voice
+  skill:content-shape:
+    - rule:content-formatting
+    - rule:content-voice
+    - rule:narrative-structure
   skill:content-tutorial-structure:
     - rule:content-formatting
     - rule:content-voice

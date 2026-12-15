@@ -15,11 +15,11 @@
 
 | Домен | Skills | Rules | Agents | Commands | Env |
 |---|---:|---:|---:|---:|---|
-| agentops | 4 | 1 | 3 | 0 | — |
+| agentops | 5 | 1 | 3 | 0 | — |
 | analysis | 1 | 0 | 4 | 0 | — |
 | bear | 4 | 0 | 0 | 3 | — |
-| code | 4 | 0 | 0 | 0 | — |
-| content | 4 | 3 | 1 | 0 | — |
+| code | 5 | 0 | 0 | 0 | — |
+| content | 6 | 3 | 1 | 0 | — |
 | git | 5 | 1 | 1 | 0 | — |
 | obsidian | 19 | 7 | 6 | 0 | BEAR_VAULT |
 | sre | 4 | 2 | 1 | 0 | — |
