@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [0.10.0] — 2026-12-15
+
+### Добавлено
+
+- Адаптер Pi (`--provider pi`) для global/project и copy/symlink. Установщик учитывает `PI_CODING_AGENT_DIR`, ставит нативные скиллы, команды `/bear` и `/bear-doctor`, подключает контракт и ссылку на индекс правил через `APPEND_SYSTEM.md`. Агенты пропускаются с пояснением: в Pi нет встроенных subagents. [PR #5](https://github.com/jtprogru/bear-skills/pull/5)
+- `doctor --provider pi` проверяет конфигурацию MCP и предупреждает о дублях скиллов из `.agents/skills`. Миграция не затрагивает агентов сторонних расширений.
+- В тесты установки и таблицу провайдеров включён Pi. Дата сверки документации теперь указывается отдельно для каждого адаптера.
+
 ## [0.9.0] — 2026-12-15
 
 ### Добавлено
@@ -175,7 +183,8 @@
 
 Первый релиз мульти-доменной архитектуры: 4 домена, 21 скилл, 7 агентов, 14 правил, установка симлинками через `bin/cli.js`.
 
-[Unreleased]: https://github.com/jtprogru/bear-skills/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/jtprogru/bear-skills/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/jtprogru/bear-skills/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/jtprogru/bear-skills/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/jtprogru/bear-skills/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/jtprogru/bear-skills/compare/v0.6.1...v0.7.0
