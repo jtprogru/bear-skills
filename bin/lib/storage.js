@@ -121,7 +121,7 @@ function readInventory(loc, options) {
     if (f.path === loc.stateFile || inside(path.join(loc.stateDir, 'backups'), f.path)) throw new Error('Опись владеет служебным путём');
     if (f.component === '@runtime') {
       const valid = ['contract.md', 'session.cjs', 'index.md', 'security-review-guard.cjs'].map(n => path.join(loc.stateDir, n));
-      if (loc.provider.id === 'opencode') valid.push(path.join(loc.root, 'plugins', 'bear-skills.js'));
+      if (loc.runtimeFile) valid.push(loc.runtimeFile);
       if (!valid.includes(f.path)) throw new Error('Неверный runtime path: ' + f.path);
     } else {
       const c = state.components[f.component];

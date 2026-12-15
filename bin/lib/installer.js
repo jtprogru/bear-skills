@@ -19,6 +19,7 @@ function optionsFrom(args) {
   }
   const home = canonical(f.home || os.homedir());
   const project = canonical(f.project || process.cwd());
+  const piDir = !f.home && process.env.PI_CODING_AGENT_DIR;
   if (scope === 'project' && !fs.statSync(project).isDirectory()) throw new Error('Project должен существовать: ' + project);
   if (scope === 'global' && f.project) throw new Error('--project используется с --scope project');
   const opts = { provider: f.provider || 'codex', scope, mode, modeExplicit: !!f.mode, home, project,
@@ -26,6 +27,7 @@ function optionsFrom(args) {
     providerHome: f['provider-home'] && path.resolve(f['provider-home']),
     claudeHome: f['claude-home'] && path.resolve(f['claude-home']),
     vault: (f.vault || process.env.BEAR_VAULT) ? canonical(f.vault || process.env.BEAR_VAULT) : null,
+    piAgentDir: piDir ? path.resolve(piDir.replace(/^~(?=\/|$)/, () => home)) : null,
     xdgConfig: !f.home && process.env.XDG_CONFIG_HOME ? canonical(process.env.XDG_CONFIG_HOME) : null,
     dryRun: !!f['dry-run'], overwrite: !!f.overwrite, json: !!f.json,
     selectors: [...args._.slice(1), ...String(f.domains || '').split(',').filter(Boolean)] };
@@ -226,6 +228,7 @@ function parseJsonc(text) {
 function mcpState(requirement, options, loc) {
   const root = loc.root;
   const paths = loc.provider.id === 'codex' ? [path.join(root, 'config.toml')]
+    : loc.provider.id === 'pi' ? [path.join(root, 'mcp.json')]
     : loc.provider.id === 'opencode' ? [path.join(root, 'opencode.json'), path.join(root, 'opencode.jsonc'),
       ...(options.scope === 'project' ? [path.join(options.project, 'opencode.json'), path.join(options.project, 'opencode.jsonc')] : [])]
       : [path.join(root, 'mcp.json'), path.join(root, 'settings.json'),
@@ -238,7 +241,8 @@ function mcpState(requirement, options, loc) {
       if (file.endsWith('.toml')) found ||= new RegExp('^\\s*\\[mcp_servers\\.(?:"' + server + '"|' + server + ')\\]', 'm').test(text);
       else {
         const data = parseJsonc(text);
-        found ||= Object.hasOwn(data.mcpServers || data.mcp || {}, requirement.server);
+        const servers = loc.provider.id === 'pi' ? data.mcpServers : data.mcpServers || data.mcp;
+        found ||= Object.hasOwn(servers || {}, requirement.server);
       }
     } catch { /* JSONC or unreadable config: unknown, never leak its content */ }
   }
@@ -279,6 +283,12 @@ function diagnostics(options, doctor = false) {
     for (const c of Object.values(state?.components || {})) {
       const other = destination(c, { ...options, scope: options.scope === 'global' ? 'project' : 'global' }, alternate);
       if (other !== c.destination && stat(other)) warnings.push('Дубль global/project: ' + c.id + ' → ' + other);
+      if (loc.provider.id === 'pi' && c.kind === 'skill') {
+        for (const root of [options.home, options.project]) {
+          const shared = path.join(root, '.agents', 'skills', c.name);
+          if (shared !== c.destination && stat(path.join(shared, 'SKILL.md'))) warnings.push('Дубль Pi/.agents: ' + c.id + ' → ' + shared);
+        }
+      }
     }
     // Plugin caches and historical flat-md locations can coexist with native installs.
     const roots = [path.join(loc.root, 'plugins'), path.join(options.home, '.codex', 'plugins', 'cache')];
@@ -324,7 +334,7 @@ function diagnostics(options, doctor = false) {
     }
   }
   const result = { provider: loc.provider.id, scope: options.scope, components: Object.keys(state?.components || {}).length,
-    files, warnings, mcp, providerLoaded: 'not-verified', runtimeConfigured: !!state?.config || !!state?.files.some(f => f.path.endsWith('/plugins/bear-skills.js')) };
+    files, warnings, mcp, providerLoaded: 'not-verified', runtimeConfigured: !!state?.config || !!state?.files.some(f => f.component === '@runtime' && f.path === loc.runtimeFile) };
   if (!options.json) for (const m of mcp) warnings.push(m.component + ': MCP ' + m.server + '/' + m.tool + ' требуется; config ' + m.configuration + '; session не проверена');
   output(options, result);
   return { ...result, failed: doctor && (files.missing + files.modified + files.brokenLinks > 0 ||

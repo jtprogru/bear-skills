@@ -11,7 +11,7 @@ const { layout } = require('../bin/lib/providers');
 const { optionsFrom } = require('../bin/lib/installer');
 
 const REPO = path.resolve(__dirname, '..'), CLI = path.join(REPO, 'bin/cli.js');
-const nativeProviders = ['claude-code', 'codex', 'cursor', 'opencode'];
+const nativeProviders = ['claude-code', 'codex', 'cursor', 'opencode', 'pi'];
 function write(file, content) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, content);
@@ -89,7 +89,7 @@ for (const provider of nativeProviders) for (const scope of ['global', 'project'
     assert.deepEqual(tree(f.root), before, 'dry-run mutated filesystem');
     run(f, 'install', [], provider, scope, mode);
     const state = inventory(location);
-    assert.equal(Object.keys(state.components).length, 4);
+    assert.equal(Object.keys(state.components).length, provider === 'pi' ? 3 : 4);
     const skill = path.join(location.skills, 'demo');
     const text = fs.readFileSync(path.join(skill, 'SKILL.md'), 'utf8');
     const rule = text.match(/Прочитай (\S+) и/)[1];
@@ -100,13 +100,24 @@ for (const provider of nativeProviders) for (const scope of ['global', 'project'
     assert.equal(fs.lstatSync(path.join(skill, 'scripts/check.cjs')).isSymbolicLink(), mode === 'symlink');
     assert.equal(fs.lstatSync(path.join(skill, 'SKILL.md')).isSymbolicLink(), false, 'transformed file must be materialized');
     const agent = state.files.find(x => x.component === 'agent:demo');
-    const agentText = fs.readFileSync(agent.path, 'utf8');
+    const agentText = provider === 'pi' ? '' : fs.readFileSync(agent.path, 'utf8');
     assert.doesNotMatch(agentText, /haiku/);
     if (provider === 'codex') {
       assert.match(agentText, /developer_instructions = /);
       assert.match(fs.readFileSync(path.join(location.skills, 'bear-command-demo/agents/openai.yaml'), 'utf8'), /allow_implicit_invocation: false/);
     }
-    if (provider === 'opencode') {
+    if (provider === 'pi') {
+      assert.equal(agent, undefined);
+      assert.match(state.skipped[0].reason, /agent:demo.*subagents/);
+      const root = scope === 'global' ? path.join(f.home, '.pi/agent') : path.join(f.project, '.pi');
+      assert.equal(location.skills, path.join(root, 'skills'));
+      assert.match(fs.readFileSync(path.join(root, 'prompts/demo.md'), 'utf8'), /Покажи данные/);
+      const runtime = fs.readFileSync(path.join(root, 'APPEND_SYSTEM.md'), 'utf8');
+      assert.match(runtime, /<bear-skills>/);
+      assert.ok(runtime.includes(JSON.stringify(path.join(location.stateDir, 'index.md'))));
+      assert.ok(fs.readFileSync(path.join(location.stateDir, 'index.md'), 'utf8').includes(path.resolve(skill, rule)));
+      assert.equal(run(f, 'doctor', [], provider, scope, mode).runtimeConfigured, true);
+    } else if (provider === 'opencode') {
       assert.match(agentText, /mode: subagent/);
       const plugin = await import('data:text/javascript;base64,' + fs.readFileSync(path.join(location.root, 'plugins/bear-skills.js')).toString('base64'));
       const hooks = await plugin.BearSkills(), config = { instructions: ['USER.md'] };
@@ -128,9 +139,51 @@ for (const provider of nativeProviders) for (const scope of ['global', 'project'
     fs.rmSync(f.source, { recursive: true });
     run(f, 'uninstall', [], provider, scope, mode);
     assert.equal(fs.existsSync(skill), false);
+    if (location.runtimeFile) assert.equal(fs.existsSync(location.runtimeFile), false);
     assert.equal(inventory(location).files.length, 0);
   });
 }
+
+test('Pi refuses explicit agents and foreign system prompts before writing', t => {
+  const f = fixture(t), location = loc(f, 'pi');
+  run(f, 'install', ['agent:demo'], 'pi', 'global', 'copy', 1);
+  assert.equal(fs.existsSync(location.root), false);
+  write(location.runtimeFile, 'USER PROMPT');
+  const before = tree(f.root);
+  const result = run(f, 'install', [], 'pi', 'global', 'copy', 1);
+  assert.match(result.conflicts.join(' '), /APPEND_SYSTEM.md/);
+  assert.deepEqual(tree(f.root), before);
+});
+
+test('Pi migrates native skills, leaves third-party agents alone and detects shared skills', t => {
+  const f = fixture(t), location = loc(f, 'pi');
+  fs.cpSync(path.join(f.domain, 'skills/demo'), path.join(location.skills, 'demo'), { recursive: true });
+  const agent = path.join(location.root, 'agents/demo.md');
+  write(agent, 'USER AGENT');
+  write(path.join(f.home, '.agents/skills/demo/SKILL.md'), 'SHARED');
+  write(path.join(location.root, 'mcp.json'), JSON.stringify({ mcpServers: { telegram: { command: 'local' } } }));
+  assert.equal(run(f, 'migrate', [], 'pi').components, 1);
+  run(f, 'sync', [], 'pi');
+  const report = run(f, 'doctor', [], 'pi');
+  assert.equal(report.mcp[0].configuration, 'found');
+  assert.match(report.warnings.join(' '), /Дубль Pi/);
+  run(f, 'uninstall', [], 'pi');
+  assert.equal(fs.readFileSync(agent, 'utf8'), 'USER AGENT');
+});
+
+test('Pi respects PI_CODING_AGENT_DIR unless home, provider-home or project overrides it', t => {
+  const f = fixture(t), custom = path.join(f.home, 'custom');
+  const env = { ...process.env, HOME: f.home, PI_CODING_AGENT_DIR: '~/custom' };
+  const install = (...extra) => execFileSync(process.execPath, [CLI, 'install', 'skill:demo', '--provider', 'pi',
+    '--source', f.source, ...extra], { env, cwd: f.project });
+  install();
+  install('--home', f.home);
+  install('--provider-home', path.join(f.home, 'other'));
+  install('--scope', 'project');
+  for (const root of [custom, path.join(f.home, '.pi/agent'), path.join(f.home, 'other'), path.join(f.project, '.pi')]) {
+    assert.ok(fs.existsSync(path.join(root, 'skills/demo/SKILL.md')), root);
+  }
+});
 
 test('selection includes transitive rules and preserves unrelated installs', t => {
   const f = fixture(t);
@@ -162,8 +215,9 @@ test('all conflicts checked before mutation; overwrite creates recoverable backu
 });
 
 test('foreign native settings survive repeated install and uninstall', t => {
-  for (const provider of nativeProviders.filter(x => x !== 'opencode')) {
+  for (const provider of nativeProviders) {
     const f = fixture(t), location = loc(f, provider);
+    if (!location.provider.hookFile) continue;
     const file = path.join(location.root, location.provider.hookFile);
     const foreign = { env: { USER_SETTING: 'keep' }, hooks: { Stop: [{ hooks: [{ type: 'command', command: 'echo user' }] }] } };
     if (provider === 'cursor') foreign.version = 1;
@@ -493,6 +547,13 @@ test('real catalog installs on every provider; generated TOML parses with tomlli
     const report = run(f, 'install', [], provider);
     assert.ok(report.components > 0);
     const location = loc(f, provider);
+    if (provider === 'pi') {
+      const prompt = fs.readFileSync(path.join(location.root, 'prompts/bear.md'), 'utf8');
+      assert.match(prompt, /argument-hint: "\[домен или имя скилла\]"/);
+      assert.match(prompt, /\$ARGUMENTS/);
+      assert.match(prompt, /bear-skills status --provider pi --scope global/);
+      assert.match(fs.readFileSync(path.join(location.skills, 'teach-ru/SKILL.md'), 'utf8'), /disable-model-invocation: true/);
+    }
     for (const file of inventory(location).files.filter(f => /\.(md|mdc|toml)$/.test(f.path))) {
       const text = fs.readFileSync(file.path, 'utf8');
       assert.doesNotMatch(text, /\{\{(?:rule|skill|agent):/);

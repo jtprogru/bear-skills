@@ -83,6 +83,12 @@ function renderComponent(c, catalog, options, loc) {
       if (c.kind === 'agent') text = agentText(c, text, loc.provider);
       if (c.kind === 'rule' && loc.provider.id === 'cursor') text =
         '---\ndescription: ' + q(c.name + ' — правила домена ' + c.domain) + '\nalwaysApply: false\n---\n' + text;
+      if (c.kind === 'command' && loc.provider.id === 'pi') {
+        // Pi expects a string, not a YAML sequence like [домен или имя скилла].
+        const { fields, body } = frontmatter(text);
+        const hint = fields['argument-hint'] ? 'argument-hint: ' + q(fields['argument-hint']) + '\n' : '';
+        text = '---\ndescription: ' + q(fields.description) + '\n' + hint + '---\n' + body;
+      }
       if (skillCommand) {
         const meta = frontmatter(text);
         text = '---\nname: bear-command-' + c.name + '\ndescription: ' + q(meta.fields.description) +
@@ -129,19 +135,25 @@ function runtimeFiles(source, components, loc, options) {
   function add(name, data, mode = 0o644) {
     files.push({ path: path.join(loc.stateDir, name), component: '@runtime', kind: 'file', mode, data: Buffer.from(data) });
   }
-  add('contract.md', fs.readFileSync(path.join(source, 'runtime', 'contract.md')));
+  const contract = fs.readFileSync(path.join(source, 'runtime', 'contract.md'));
+  add('index.md', indexText(components, loc, options));
+  if (loc.provider.id === 'pi') {
+    const data = contract + '\nПеред работой прочитай индекс правил bear-skills: ' + q(path.join(loc.stateDir, 'index.md')) + '.\n';
+    files.push({ path: loc.runtimeFile, component: '@runtime', kind: 'file', mode: 0o644, data: Buffer.from(data) });
+    return files;
+  }
+  add('contract.md', contract);
   add('session.cjs', fs.readFileSync(path.join(source, 'runtime', 'session.cjs')), 0o755);
   if (components.some(c => c.name === 'security-reviewer')) {
     add('security-review-guard.cjs', fs.readFileSync(path.join(source, 'runtime', 'security-review-guard.cjs')), 0o755);
   }
-  add('index.md', indexText(components, loc, options));
   if (loc.provider.id === 'opencode') {
     const instructions = [path.join(loc.stateDir, 'contract.md'), path.join(loc.stateDir, 'index.md')];
     const data = 'export const BearSkills = async () => ({\n' +
       '  config: async (config) => {\n' +
       '    config.instructions = [...new Set([...(config.instructions || []), ...' + q(instructions) + '])];\n' +
       '  },\n});\n';
-    files.push({ path: path.join(loc.root, 'plugins', 'bear-skills.js'), component: '@runtime', kind: 'file',
+    files.push({ path: loc.runtimeFile, component: '@runtime', kind: 'file',
       mode: 0o644, data: Buffer.from(data) });
   }
   return files;

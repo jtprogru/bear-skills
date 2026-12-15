@@ -1,6 +1,6 @@
 # Установка bear-skills
 
-Один каталог `domains/` используется для Claude Code, Codex, Cursor и OpenCode.
+Один каталог `domains/` используется для Claude Code, Codex, Cursor, OpenCode и Pi.
 По умолчанию используются `--provider codex --scope global --mode symlink`: skills устанавливаются в `~/.agents/skills`. Для Claude Code провайдер выбирается явно.
 Нужны Node.js ≥ 18 и git для загрузки source; локальный `--source` обходится без сети.
 
@@ -46,11 +46,16 @@ node bin/cli.js doctor --provider codex --scope project --project /path/to/proje
 | Codex | `~/.agents/skills` | `.agents/skills` | `.codex/agents/*.toml` и `.codex/hooks.json` |
 | Cursor | `~/.cursor/skills` | `.cursor/skills` | `agents/*.md`, `rules/*.mdc`, `commands/*.md`, `hooks.json` |
 | OpenCode | `~/.config/opencode/skills` | `.opencode/skills` | `agents/*.md`, `commands/*.md`, `plugins/bear-skills.js` |
+| Pi | `~/.pi/agent/skills` | `.pi/skills` | `prompts/*.md`, `.bear-skills/rules/*.md`, `APPEND_SYSTEM.md` |
 
 Global OpenCode учитывает `XDG_CONFIG_HOME`. У Codex и OpenCode правила хранятся
 в `<native-root>/.bear-skills/rules`; runtime подключает индекс через hooks/instructions.
 У Cursor global MDC подключается через hook-индекс, project MDC — native rules.
-Все ограничения: [сгенерированная таблица](../providers.md).
+Global Pi учитывает `PI_CODING_AGENT_DIR`, если не задан `--home` или `--provider-home`.
+Pi также видит `.agents/skills` от Codex: при совпадении имён загружается первый
+найденный скилл. Проверяй дубли через `bear-skills doctor --provider pi`.
+Для project scope нужно доверие к проекту. После установки в открытой сессии Pi
+выполни `/reload`. Все ограничения: [сгенерированная таблица](../providers.md).
 
 Для Obsidian нужен `--vault` или `BEAR_VAULT`. Только Claude global сохраняет старый
 путь правил `<vault>/.agents/rules`. Остальные адаптеры используют собственную область.
@@ -62,6 +67,7 @@ bear-skills install git content --provider cursor --mode copy
 bear-skills install skill:git-conventional-commit --provider codex
 bear-skills install agent:git-flow --provider opencode --scope project
 bear-skills install command:bear --provider claude-code
+bear-skills install git --provider pi --scope project
 bear-skills list
 bear-skills providers --json
 ```

@@ -26,7 +26,7 @@ function generate() {
       text += '\n| Несовместимый компонент | Причина |\n|---|---|\n';
       for (const { c, reason } of incompatible) text += '| ' + c.id + ' | ' + reason.replace(/\|/g, '/') + ' |\n';
     }
-    text += '\nОфициальные источники (сверены 2026-11-02): ' + p.docs.map((url, i) => '[' + (i + 1) + '](' + url + ')').join(', ') + '.\n';
+    text += '\nОфициальные источники (сверены ' + p.documentationChecked + '): ' + p.docs.map((url, i) => '[' + (i + 1) + '](' + url + ')').join(', ') + '.\n';
   }
   return text;
 }
