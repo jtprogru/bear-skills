@@ -1,6 +1,6 @@
 {
   "name": "bear-skills",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Мульти-доменная коллекция скиллов, правил и агентов для Claude Code, Codex, Cursor, OpenCode и Pi",
   "bin": {
     "bear-skills": "./bin/cli.js"

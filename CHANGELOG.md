@@ -4,6 +4,27 @@
 
 ## [Unreleased]
 
+## [0.9.0] — 2026-12-15
+
+### Добавлено
+
+- `code-architecture-review` восстанавливает связи между модулями, `code-performance-review` связывает риски с нагрузкой и замерами, `code-spec-drift` сверяет документацию с реализацией.
+- `code-go-review` и `code-go-secure` — ревью Go с учётом версии языка и проверка защитных мер на локальных примерах. Оба скилла входят в домен `code`.
+- `agentops-prompts-review` — аудит собранных промптов, шаблонов и описаний инструментов.
+- `sre-investigation` — расследование по конкурирующим гипотезам и передача смены без обязательного CLI `srekit`.
+- Домен `research` со скиллом `research-deep` для сопоставления независимых источников и проверки контраргументов.
+- `obsidian-study-paper` — критический разбор научных работ с привязкой к доказательствам и передачей в `obsidian-ingest` по запросу.
+- 23 сценария evals. В CI проверяется точечная установка домена и отдельного скилла через `npx` из локального архива `npm pack`.
+
+### Изменено
+
+- `agentops-compress` по запросу показывает, какие правила уже проверяют тесты и CI, без правки файлов.
+- `git-release-tag` сверяет коммиты с итоговым diff, PR и версиями собственных зависимостей. Пользовательские release notes можно подготовить отдельно от полного changelog, без создания тега.
+
+### Исправлено
+
+- При точечной установке `obsidian-ingest` подтягиваются `research-deep`, `knowledge-structures` и `note-templates`. Большие источники можно читать по частям без отсутствующего агента, а при недоступном семантическом поиске — согласовать локальный поиск.
+
 ## [0.8.0] — 2026-12-15
 
 ### Добавлено
@@ -154,7 +175,8 @@
 
 Первый релиз мульти-доменной архитектуры: 4 домена, 21 скилл, 7 агентов, 14 правил, установка симлинками через `bin/cli.js`.
 
-[Unreleased]: https://github.com/jtprogru/bear-skills/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/jtprogru/bear-skills/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/jtprogru/bear-skills/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/jtprogru/bear-skills/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/jtprogru/bear-skills/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/jtprogru/bear-skills/compare/v0.6.0...v0.6.1
