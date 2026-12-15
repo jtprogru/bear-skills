@@ -15,7 +15,7 @@
 
 ## Состав
 
-- **[Правила](rules/README.md)** — 7 правил (структура vault, теги, frontmatter, стиль, именование, плотность)
+- **[Правила](rules/README.md)** — 8 правил (структура vault, теги, frontmatter, стиль, именование, плотность, процессы, Obsidian CLI)
 - **[Скиллы](skills/README.md)** — 19 скиллов (ингест, разбор inbox, untangle hub, дневник, задачи, механика хранилища)
 - **[Агенты](agents/README.md)** — 6 агентов (`obsidian-inbox-triager`, `obsidian-source-ingester`, `obsidian-task-keeper` и др.)
 

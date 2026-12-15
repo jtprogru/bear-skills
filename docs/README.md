@@ -20,9 +20,9 @@
 - **[`obsidian`](domains/obsidian/)** — PKB на Obsidian по PARA (требует `BEAR_VAULT`)
 - **[`git`](domains/git/README.md)** — Git workflow, релизы
 - **[`sre`](domains/sre/README.md)** — SRE / Kubernetes
-- **[`content`](domains/content/README.md)** — Telegram-посты, статьи, туториалы
-- **[`agentops`](domains/agentops/README.md)** — гигиена работы с агентом: сжатие памяти, делегирование, краткость
-- **[`code`](domains/code/README.md)** — допрос плана, состязательное ревью, последние 20%
+- **[`content`](domains/content/README.md)** — интервью, совместное письмо, Telegram-посты, статьи, туториалы
+- **[`agentops`](domains/agentops/README.md)** — гигиена работы с агентом: проектирование инструкций, сжатие памяти, делегирование, краткость
+- **[`code`](domains/code/README.md)** — технические исследования, допрос плана, состязательное ревью, последние 20%
 - **[`bear`](domains/bear/README.md)** — мета: справка, диагностика установки, статистика срабатываний
 - **[`analysis`](domains/analysis/README.md)** — анализ требований: product-owner, business-analyst, system-analyst, security-reviewer
 - **[`teach`](domains/teach/README.md)** — обучение новой теме на русском в рабочей директории

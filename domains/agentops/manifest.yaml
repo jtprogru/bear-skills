@@ -2,7 +2,7 @@
 # Скиллы этого домена не привязаны к проекту и не требуют ничего от окружения.
 
 name: agentops
-description: Гигиена работы с агентом — сжатие memory-файлов, канарейка контекста, делегирование, краткость.
+description: Гигиена работы с агентом — проектирование инструкций, сжатие memory-файлов, канарейка контекста, делегирование, краткость.
 
 requires_env: []
 
@@ -22,6 +22,8 @@ dependencies:
   skill:agentops-canary:
     - rule:agentops-auto-clarity
   skill:agentops-brevity:
+    - rule:agentops-auto-clarity
+  skill:agentops-writing:
     - rule:agentops-auto-clarity
   skill:agentops-compress:
     - rule:agentops-auto-clarity
