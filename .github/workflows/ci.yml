@@ -117,3 +117,29 @@ jobs:
             node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || { echo "битый JSON: $f"; exit 1; }
             echo "ok: $f"
           done
+
+  release:
+    name: Публикация GitHub Release
+    needs: [test, install-smoke, lint-json]
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.event.created
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Опубликовать release notes из тега
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null; then
+            echo "Релиз $GITHUB_REF_NAME уже существует, пропускаю."
+            exit 0
+          fi
+          notes="docs/releases/${GITHUB_REF_NAME#v}.md"
+          if [[ ! -s "$notes" ]]; then
+            echo "::error::Нет release notes в $notes"
+            exit 1
+          fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$notes"
