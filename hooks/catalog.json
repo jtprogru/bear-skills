@@ -109,6 +109,11 @@
     "kind": "command",
     "name": "bear"
   },
+  "skill:code-architecture-review": {
+    "domain": "code",
+    "kind": "skill",
+    "name": "code-architecture-review"
+  },
   "skill:code-grill": {
     "domain": "code",
     "kind": "skill",

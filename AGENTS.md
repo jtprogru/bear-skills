@@ -191,6 +191,7 @@ bear-skills/
 - `code-senior-review` — ревью плана с контекстом проекта и проверкой актуальных практик
 - `code-review-line` — построчные находки к diff
 - `code-last-mile` — достройка экспириенс-слоя через разбор сцены
+- `code-architecture-review` — фактические границы модулей, связи и пути отказа
 
 ### domain: bear
 

@@ -18,7 +18,7 @@
 | agentops | 6 | 1 | 3 | 0 | — |
 | analysis | 1 | 0 | 4 | 0 | — |
 | bear | 4 | 0 | 0 | 3 | — |
-| code | 5 | 0 | 0 | 0 | — |
+| code | 6 | 0 | 0 | 0 | — |
 | content | 6 | 3 | 1 | 0 | — |
 | git | 5 | 1 | 1 | 0 | — |
 | obsidian | 19 | 8 | 6 | 0 | BEAR_VAULT |
