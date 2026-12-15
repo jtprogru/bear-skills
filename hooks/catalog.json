@@ -409,6 +409,11 @@
     "kind": "agent",
     "name": "obsidian-task-keeper"
   },
+  "skill:research-deep": {
+    "domain": "research",
+    "kind": "skill",
+    "name": "research-deep"
+  },
   "skill:sre-investigation": {
     "domain": "sre",
     "kind": "skill",

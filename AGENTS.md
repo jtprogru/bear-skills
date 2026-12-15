@@ -34,6 +34,7 @@ bear-skills/
 | `obsidian` | `BEAR_VAULT` | PKB на Obsidian по PARA — ингест, разбор inbox, untangle hub, ежедневник |
 | `git` | — | Git workflow — Conventional Commits, PR-описания, semver-релизы |
 | `sre` | — | SRE — расследования, постмортемы, runbook, Kubernetes triage |
+| `research` | — | Сопоставление независимых источников и проверка выводов |
 | `content` | — | Контент — Telegram-посты, статьи, технические туториалы |
 
 Детали — в `domains/<name>/manifest.yaml` и в файлах внутри.
@@ -198,6 +199,12 @@ bear-skills/
 - `code-go-secure` — защитные контракты Go, разграничение доступа и локальные тесты
 
 Языковые специализации остаются в `domains/code/skills/code-<язык>-<действие>/` без промежуточного каталога языка.
+
+### domain: research
+
+**Skills:**
+
+- `research-deep` — проверка выводов по независимым источникам, контраргументы и границы применимости
 
 ### domain: bear
 

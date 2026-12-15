@@ -96,6 +96,7 @@ bear-skills/
 │   ├── git/     {manifest, rules, skills, agents}
 │   ├── sre/     {manifest, rules, skills, agents}
 │   ├── code/    {manifest, skills}  # Включая code-go-review и code-go-secure
+│   ├── research/ {manifest, skills}
 │   └── content/ {manifest, rules, skills, agents}
 │
 ├── skills/ agents/ rules/ commands/  # ← ЗЕРКАЛО, генерируется bin/mirror.js, не править
@@ -167,7 +168,7 @@ bear-skills stats           # какие скиллы реально сраба�
 - **[Как править](CONTRIBUTING.md)** — правила репозитория, добавление скилла и домена
 - **[Безопасность](SECURITY.md)** — что делают установщики и что скиллы делают с данными
 - **[Изменения](CHANGELOG.md)**
-- **По доменам:** [obsidian](docs/domains/obsidian/), [git](docs/domains/git/README.md), [sre](docs/domains/sre/README.md), [content](docs/domains/content/README.md), [agentops](docs/domains/agentops/README.md), [code](docs/domains/code/README.md)
+- **По доменам:** [obsidian](docs/domains/obsidian/), [git](docs/domains/git/README.md), [sre](docs/domains/sre/README.md), [content](docs/domains/content/README.md), [agentops](docs/domains/agentops/README.md), [code](docs/domains/code/README.md), [research](docs/domains/research/README.md)
 
 У каждого скилла есть свой `README.md` рядом с `SKILL.md` — что делает, когда срабатывает, где границы.
 

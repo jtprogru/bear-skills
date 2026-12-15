@@ -1,0 +1,8 @@
+name: research
+description: Исследования по нескольким источникам — проверка тезисов, противоречия и границы применимости.
+requires_env: []
+
+targets:
+  rules:  ${CLAUDE_HOME}/rules
+  skills: ${CLAUDE_HOME}/skills
+  agents: ${CLAUDE_HOME}/agents

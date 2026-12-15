@@ -22,6 +22,7 @@
 | content | 6 | 3 | 1 | 0 | — |
 | git | 5 | 1 | 1 | 0 | — |
 | obsidian | 19 | 8 | 6 | 0 | BEAR_VAULT |
+| research | 1 | 0 | 0 | 0 | — |
 | sre | 5 | 2 | 1 | 0 | — |
 | teach | 1 | 0 | 0 | 0 | — |
 | telegram | 1 | 0 | 0 | 0 | — |
