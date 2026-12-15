@@ -99,6 +99,7 @@ bear-skills/
 - `obsidian-refactor-inbox` — типизация → frontmatter → связи → PARA
 - `obsidian-enrich-note` — точечное обновление frontmatter одной заметки
 - `obsidian-ingest` — внешний источник → литературная заметка + атомарки
+- `obsidian-study-paper` — критическое чтение научных работ, сопоставление тезисов и доказательств до ингеста
 - `book-highlights-processor` — экспорт цитат из iBooks/Zotero → Obsidian callouts
 - `obsidian-refactor-lecture` — конспект лекции → оглавление + атомарные концепты
 - `obsidian-split-note` — большая заметка → атомарные + ссылки в оригинале

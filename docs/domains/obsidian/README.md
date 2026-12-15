@@ -16,7 +16,7 @@
 ## Состав
 
 - **[Правила](rules/README.md)** — 8 правил (структура vault, теги, frontmatter, стиль, именование, плотность, процессы, Obsidian CLI)
-- **[Скиллы](skills/README.md)** — 19 скиллов (ингест, разбор inbox, untangle hub, дневник, задачи, механика хранилища)
+- **[Скиллы](skills/README.md)** — 20 скиллов (критический разбор научных работ через `obsidian-study-paper`, ингест, разбор inbox, untangle hub, дневник, задачи, механика хранилища)
 - **[Агенты](agents/README.md)** — 6 агентов (`obsidian-inbox-triager`, `obsidian-source-ingester`, `obsidian-task-keeper` и др.)
 
 ## Установка только этого домена

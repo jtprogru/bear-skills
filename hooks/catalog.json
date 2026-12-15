@@ -314,6 +314,11 @@
     "kind": "skill",
     "name": "obsidian-split-note"
   },
+  "skill:obsidian-study-paper": {
+    "domain": "obsidian",
+    "kind": "skill",
+    "name": "obsidian-study-paper"
+  },
   "skill:obsidian-untangle-knot": {
     "domain": "obsidian",
     "kind": "skill",

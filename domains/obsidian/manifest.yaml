@@ -116,6 +116,9 @@ dependencies:
     - rule:tags
     - rule:vault-struct
     - rule:workflows
+  skill:obsidian-study-paper:
+    - skill:obsidian-ingest
+    - rule:agentops-auto-clarity
   skill:obsidian-ingest:
     - skill:research-deep
     - skill:knowledge-structures

@@ -20,6 +20,7 @@
 | Скилл | Что делает |
 |-------|-----------|
 | [`obsidian-ingest`](obsidian-ingest.md) | Внешний markdown → литературная заметка + атомарки |
+| [`obsidian-study-paper`](../../../../domains/obsidian/skills/obsidian-study-paper/README.md) | Разбор научной статьи: тезисы, доказательства, ограничения; сохранение через ingest по запросу |
 | [`book-highlights-processor`](book-highlights-processor.md) | Экспорт цитат из iBooks/Zotero → Obsidian callouts |
 | [`obsidian-refactor-lecture`](obsidian-refactor-lecture.md) | Конспект лекции → оглавление + извлечённые концепты |
 
@@ -78,7 +79,7 @@ bear-skills install skill:obsidian-ingest skill:obsidian-split-note skill:obsidi
 ## Сценарии — типовые наборы
 
 - Только дневник → `obsidian-daily-append`, `obsidian-emotion-log`, `obsidian-journal-review`, `note-templates`
-- Только источники → `obsidian-ingest`, `book-highlights-processor`, `obsidian-refactor-lecture`, `knowledge-structures`
+- Только источники → `obsidian-study-paper`, `obsidian-ingest`, `book-highlights-processor`, `obsidian-refactor-lecture`, `knowledge-structures`
 - Только inbox → `obsidian-inbox-review`, `obsidian-refactor-inbox`, `obsidian-enrich-note`, `vault-archiving`
 - Только граф/MOC → `obsidian-split-note`, `obsidian-untangle-knot`, `knowledge-structures`
 - Только критика → `obsidian-note-critic`, `obsidian-enrich-note`, `vault-stats`
