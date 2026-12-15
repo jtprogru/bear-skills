@@ -384,6 +384,11 @@
     "kind": "agent",
     "name": "obsidian-task-keeper"
   },
+  "skill:sre-investigation": {
+    "domain": "sre",
+    "kind": "skill",
+    "name": "sre-investigation"
+  },
   "skill:sre-k8s-triage": {
     "domain": "sre",
     "kind": "skill",

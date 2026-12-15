@@ -8,7 +8,7 @@
 #            или go install github.com/jtprogru/srekit@latest
 
 name: sre
-description: SRE — постмортемы и runbook'и через srekit, Kubernetes triage.
+description: SRE — расследования, Kubernetes triage, постмортемы и runbook'и через srekit.
 
 requires_env: []
 
@@ -32,6 +32,8 @@ dependencies:
     - skill:srekit
     - skill:srekit-postmortem
     - skill:srekit-runbook
+  skill:sre-investigation:
+    - rule:sre-incident-severity
   skill:srekit-postmortem:
     - rule:sre-incident-severity
     - rule:sre-runbook-template

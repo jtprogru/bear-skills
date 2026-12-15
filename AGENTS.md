@@ -33,7 +33,7 @@ bear-skills/
 | ------- | ------------- | ----------- |
 | `obsidian` | `BEAR_VAULT` | PKB на Obsidian по PARA — ингест, разбор inbox, untangle hub, ежедневник |
 | `git` | — | Git workflow — Conventional Commits, PR-описания, semver-релизы |
-| `sre` | — | SRE — incident postmortem, runbook authoring, Kubernetes triage |
+| `sre` | — | SRE — расследования, постмортемы, runbook, Kubernetes triage |
 | `content` | — | Контент — Telegram-посты, статьи, технические туториалы |
 
 Детали — в `domains/<name>/manifest.yaml` и в файлах внутри.
@@ -135,6 +135,7 @@ bear-skills/
 **Skills:**
 
 - `sre-k8s-triage` — диагностика Pod/Deployment/Service от симптома к причине
+- `sre-investigation` — проверка конкурирующих гипотез по телеметрии без обязательного CLI
 - `srekit-postmortem` — blameless-постмортем через CLI `srekit`
 - `srekit-runbook` — прескриптивный runbook через CLI `srekit`
 - `srekit` — остальные артефакты: investigation log, RFC/ADR, SLO, error budget, capacity plan, retro
