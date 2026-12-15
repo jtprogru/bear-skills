@@ -19,6 +19,11 @@
     "kind": "skill",
     "name": "agentops-delegate"
   },
+  "skill:agentops-prompts-review": {
+    "domain": "agentops",
+    "kind": "skill",
+    "name": "agentops-prompts-review"
+  },
   "skill:agentops-writing": {
     "domain": "agentops",
     "kind": "skill",

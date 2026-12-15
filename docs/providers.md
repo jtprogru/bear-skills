@@ -15,7 +15,7 @@
 
 | Домен | Skills | Rules | Agents | Commands | Env |
 |---|---:|---:|---:|---:|---|
-| agentops | 5 | 1 | 3 | 0 | — |
+| agentops | 6 | 1 | 3 | 0 | — |
 | analysis | 1 | 0 | 4 | 0 | — |
 | bear | 4 | 0 | 0 | 3 | — |
 | code | 5 | 0 | 0 | 0 | — |
