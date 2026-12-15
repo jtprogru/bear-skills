@@ -35,6 +35,7 @@ dependencies:
     - skill:obsidian-untangle-knot
     - skill:vault-mermaid
   agent:obsidian-task-keeper:
+    - rule:obsidian-cli
     - rule:content-style
     - rule:file-naming
     - rule:note-density
@@ -99,6 +100,7 @@ dependencies:
     - rule:vault-struct
     - rule:workflows
   skill:vault-tasks:
+    - rule:obsidian-cli
     - rule:content-style
     - rule:file-naming
     - rule:note-density
@@ -123,6 +125,7 @@ dependencies:
     - rule:vault-struct
     - rule:workflows
   skill:obsidian-journal-review:
+    - rule:obsidian-cli
     - rule:content-style
     - rule:file-naming
     - rule:note-density
@@ -139,6 +142,7 @@ dependencies:
     - rule:vault-struct
     - rule:workflows
   skill:note-templates:
+    - rule:obsidian-cli
     - rule:content-style
     - rule:file-naming
     - rule:note-density
@@ -235,6 +239,7 @@ dependencies:
     - rule:vault-struct
     - rule:workflows
   skill:obsidian-daily-append:
+    - rule:obsidian-cli
     - rule:content-style
     - rule:file-naming
     - rule:note-density

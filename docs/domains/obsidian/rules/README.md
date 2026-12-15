@@ -16,6 +16,7 @@
 | [`tags`](tags.md) | Таксономия тегов (структурные, доменные, статусные) | Все скиллы, изменяющие frontmatter |
 | [`note-types-frontmatter`](note-types-frontmatter.md) | Поля frontmatter и политики по каждому из них | Все скиллы |
 | [`note-density`](note-density.md) | Плотность заметки, которую пишет агент | Скиллы, создающие тела заметок |
+| [`obsidian-cli`](../../../../domains/obsidian/rules/obsidian-cli.md) | Проверка vault, поиск, backlinks, свойства, daily и Templater | `note-templates`, `obsidian-daily-append`, `obsidian-journal-review`, `vault-tasks`, `obsidian-task-keeper` |
 | [`workflows`](workflows.md) | Протоколы и рабочие процессы (план → подтверждение → действие) | Все скиллы, делающие пачку изменений |
 
 ## Что стало навыками
@@ -30,6 +31,12 @@
 
 Правило `vault-archiving` в `rules/` никогда не жило, но по смыслу стоит рядом — это навык [`vault-archiving`](../skills/vault-archiving.md).
 
+## Obsidian CLI
+
+`obsidian-cli` — справочное правило, не отдельный скилл. CLI не обязателен для установки домена. Перед вызовом сверяй доступные команды через `obsidian help` и проверяй путь к выбранному vault: активное окно может относиться к другой базе.
+
+Идея: [obsidian-cli, Steph Ango](https://github.com/obsidianmd/obsidian-skills/tree/main/plugins/obsidian/skills/obsidian-cli), MIT. [Справка Obsidian CLI](https://help.obsidian.md/cli).
+
 ## Точечная установка только правил
 
 Правила обычно ставятся вместе со скиллами, которые на них ссылаются. Если нужно поставить только часть:
@@ -42,7 +49,7 @@ bear-skills install rule:tags rule:workflows rule:file-naming
 
 ```bash
 bear-skills install rule:content-style rule:file-naming rule:note-density \
-  rule:note-types-frontmatter rule:tags rule:vault-struct rule:workflows
+  rule:note-types-frontmatter rule:obsidian-cli rule:tags rule:vault-struct rule:workflows
 ```
 
 Проще — поставить домен целиком, потом не нужное удалить:
@@ -66,6 +73,7 @@ vault-struct ──── фундамент: куда что класть
     │       ▲
     │       └── file-naming ── claim-based имена
     │
+    ├── obsidian-cli ─── как адресовать vault и заметку
     └── workflows ─── протоколы изменений
 ```
 

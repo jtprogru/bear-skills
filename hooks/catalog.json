@@ -329,6 +329,11 @@
     "kind": "rule",
     "name": "note-types-frontmatter"
   },
+  "rule:obsidian-cli": {
+    "domain": "obsidian",
+    "kind": "rule",
+    "name": "obsidian-cli"
+  },
   "rule:tags": {
     "domain": "obsidian",
     "kind": "rule",

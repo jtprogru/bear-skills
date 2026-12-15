@@ -90,6 +90,8 @@ bear-skills/
 
 ### domain: obsidian
 
+Перед работой через Obsidian CLI прочитай правило `obsidian-cli` — выбор vault, адресация заметок, свойства и Templater.
+
 **Skills:**
 
 - `obsidian-inbox-review` — осмотр `00. Входящие/`, без изменений
