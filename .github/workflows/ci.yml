@@ -50,6 +50,20 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Точечная установка через npx из npm pack без сети
+        run: |
+          export HOME="$RUNNER_TEMP/npx-home"
+          mkdir -p "$HOME"
+          archive=$(npm pack --silent --pack-destination "$HOME")
+          cd "$HOME"
+          tar -xzf "$archive"
+          npx --yes --offline "./$archive" install research --source ./package
+          test -s .agents/skills/research-deep/SKILL.md
+          test ! -e .agents/skills/code-research
+          npx --yes --offline "./$archive" install skill:code-research --source ./package
+          test -s .agents/skills/code-research/SKILL.md
+          test ! -e .agents/skills/code-grill
+
       # Симлинк-канал: ставим в изолированный CLAUDE_HOME и проверяем,
       # что домены с невыполненными требованиями скипнулись, а не упали.
       - name: Симлинк-установка в изолированный HOME
@@ -64,7 +78,7 @@ jobs:
 
       - name: Без CLI srekit скиллы srekit* пропущены, остальной sre поставлен
         run: |
-          ! test -e "$RUNNER_TEMP/claude/skills/srekit"
+          test ! -e "$RUNNER_TEMP/claude/skills/srekit"
           test -f "$RUNNER_TEMP/claude/skills/sre-k8s-triage/SKILL.md"
 
       - name: Снятие симлинков

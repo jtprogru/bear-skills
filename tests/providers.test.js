@@ -467,6 +467,24 @@ test('doctor catches broken resource links even when source contains that mistak
   assert.match(report.warnings.join(' '), /Потерянный ресурс/);
 });
 
+const realCatalog = loadCatalog(REPO);
+for (const { name } of realCatalog.domains) {
+  test(`install ${name} selects only that domain and its dependencies`, t => {
+    const f = fixture(t);
+    f.source = REPO;
+    run(f, 'install', [name, '--vault', path.join(f.root, 'vault')], 'codex', 'global', 'symlink');
+    const state = inventory(loc(f, 'codex'));
+    const expected = [...realCatalog.components.values()].filter(c => c.domain === name).map(c => c.id);
+    assert.ok(state.roots.length > 0, 'domain was skipped entirely');
+    assert.deepEqual([...state.roots, ...state.skipped.map(s => s.id)].sort(), expected.sort());
+    for (const id of state.roots) {
+      const component = state.components[id];
+      const file = component.kind === 'skill' ? path.join(component.destination, 'SKILL.md') : component.destination;
+      assert.ok(fs.existsSync(file), file);
+    }
+  });
+}
+
 test('real catalog installs on every provider; generated TOML parses with tomllib', t => {
   const parser = spawnSync('python3', ['-c', 'import tomllib'], { encoding: 'utf8' });
   for (const provider of nativeProviders) {
